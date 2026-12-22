@@ -1,0 +1,35 @@
+{
+  "experience": [
+    {
+      "role": "Assistant Instructor & Full-Stack Web Developer",
+      "company": "Krishi Abhi Drones LLP",
+      "location": "Chikkballapura, India",
+      "period": "Nov 2026 – Present",
+      "summary": "Supporting DGCA-approved drone pilot training operations while building and automating full-stack web tools, workflows, and internal software."
+    }
+  ],
+  "education": [
+    {
+      "degree": "Master of Computer Applications (MCA)",
+      "institution": "Kristu Jayanti College, Bengaluru",
+      "year": "2026"
+    },
+    {
+      "degree": "Bachelor of Computer Applications (BCA)",
+      "institution": "Bangalore North University",
+      "year": "2024"
+    }
+  ],
+  "languages": [
+    "Kannada",
+    "Telugu",
+    "Hindi",
+    "English"
+  ],
+  "interests": [
+    "Music",
+    "Web development",
+    "Computer vision",
+    "Natural language processing"
+  ]
+}

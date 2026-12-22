@@ -1,0 +1,21 @@
+# Git Ignore
+
+# Node modules
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# Environment variables
+.env
+server/.env
+
+# Personal contact messages and SQLite sidecar files
+.private/
+
+# Build outputs
+client/dist/
+Portfolio.html
+
+# System files
+.DS_Store
+Thumbs.db

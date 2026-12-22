@@ -1,0 +1,30 @@
+{
+  "name": "Abhilash R · Portfolio",
+  "short_name": "Abhilash R",
+  "description": "Portfolio of Abhilash R, a full-stack and AI/vision developer in Bengaluru building web applications, computer vision pipelines, and multilingual NLP tools.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090a12",
+  "theme_color": "#090a12",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/mark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

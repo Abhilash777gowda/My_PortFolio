@@ -1,0 +1,42 @@
+# Abhilash R — Portfolio
+
+> Full-Stack & AI/Vision Developer based in Bengaluru, India. Open to Software Engineer roles.
+
+## Profile
+- **Name**: Abhilash R
+- **Location**: Bengaluru, Karnataka, India
+- **Role**: Full-Stack & AI/Vision Developer
+- **Availability**: Open to Software Engineer roles
+- **GitHub**: https://github.com/Abhilash777gowda
+- **LinkedIn**: https://www.linkedin.com/in/abhilash-r1
+- **Email**: abhilashgowda052003@gmail.com
+
+## Education
+- **Master of Computer Applications (MCA)** — Kristu Jayanti College, Bengaluru (Pursuing)
+- **Bachelor of Computer Applications (BCA)** — Bangalore North University (2024)
+
+## Languages Spoken
+- English, Kannada, Telugu, Hindi
+
+## Core Technical Stack
+- **Frontend**: React, Next.js, TypeScript, JavaScript, HTML, CSS
+- **Backend & Data**: Node.js, Express, MongoDB, PostgreSQL, Supabase, SQLite
+- **Vision & NLP**: Python, OpenCV, PyTorch, Streamlit
+- **Systems & Tooling**: Git, Qt / QML, REST APIs, Vite
+
+## Selected Engineering Projects
+1. **OMR Scanner** (`https://github.com/Abhilash777gowda/omr-scanner`)
+   - Stack: Python, OpenCV, Streamlit
+   - Grades paper exam sheets from a phone photo, corrects perspective skew using sheet corners, flags blank/double-marked bubbles for manual review, and exports batch results to CSV and Excel.
+2. **KrishiCare** (`https://github.com/Abhilash777gowda/Pesticide-store` | Live: `https://pesticide-store.vercel.app`)
+   - Stack: Next.js, TypeScript, Supabase
+   - Multilingual crop guide (English, Kannada, Hindi) connecting farmers with local agricultural shops via WhatsApp pickup handoff and a stock management dashboard.
+3. **CRIMSON India** (`https://github.com/Abhilash777gowda/Crimson_CrimeAndAccidentDetection`)
+   - Stack: Python, PyTorch, Streamlit
+   - Classifies regional Indian news reports with NLP and maps reported crime and accident coverage trends over time.
+4. **Developer Portfolio** (`https://github.com/Abhilash777gowda/My_PortFolio`)
+   - Stack: React, Node.js, Express, SQLite
+   - Full-stack portfolio with cached GitHub repository discovery, private SQLite contact inbox with receipt tracking, AI/offline portfolio guide, command palette (`Ctrl+K`), printable CV, and single-file standalone export.
+5. **KAD QGroundControl** (`https://github.com/Abhilash777gowda/KADqgroundcontrol`, fork of `https://github.com/mavlink/qgroundcontrol`)
+   - Stack: C++, Qt, QML
+   - Open-source fork of the MAVLink QGroundControl ground station for drone flight planning, vehicle configuration, and live telemetry.
