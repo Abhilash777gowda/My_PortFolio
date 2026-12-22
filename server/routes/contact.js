@@ -105,6 +105,29 @@ router.post('/', (req, res) => {
 })
 
 async function sendCopy({ name, email, message }) {
+  const apiKey = process.env.RESEND_API_KEY
+  if (apiKey) {
+    const res = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        from: 'Portfolio <onboarding@resend.dev>',
+        to: [CONTACT_TO],
+        reply_to: email,
+        subject: `Portfolio inquiry from ${name}`,
+        text: `${message}\n\n${name}\n${email}`,
+      }),
+    })
+    if (!res.ok) {
+      const body = await res.text()
+      throw new Error(`Resend ${res.status}: ${body}`)
+    }
+    return
+  }
+
   const { EMAIL_USER: user, EMAIL_PASS: pass } = process.env
   if (!user || !pass) return
   const transport = nodemailer.createTransport({
@@ -121,7 +144,6 @@ async function sendCopy({ name, email, message }) {
     text: `${message}\n\n${name}\n${email}`,
   })
 }
-
 router.use((_error, _req, res, _next) => {
   if (!res.headersSent) res.status(500).json({ success: false, message: 'Inbox unavailable.' })
   else res.end()
