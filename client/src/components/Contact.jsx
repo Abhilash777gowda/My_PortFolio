@@ -1,6 +1,8 @@
-import { useState } from 'react'
-import { ArrowUpRight, Github, Linkedin, Mail, Copy, Check, Send, ShieldCheck } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { ArrowUpRight, Github, Linkedin, Mail, Copy, Check, Send, ShieldCheck, MessageCircle } from 'lucide-react'
 import { profile } from '../constants/projects'
+
+const API_BASE = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '')
 
 function newReceipt() {
   if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
@@ -35,13 +37,13 @@ export default function Contact({ emailEnabled, inboxEnabled }) {
     window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`
   }
 
-  async function checkStatus() {
+  async function checkStatus(silent = false) {
     if (!receipt?.token) return
-    setStatusNote('Checking…')
+    if (!silent) setStatusNote('Checking…')
     try {
-      const res = await fetch('/api/contact/status', {
+      const res = await fetch(`${API_BASE}/api/contact/status`, {
         headers: { Authorization: `Bearer ${receipt.token}` },
-        signal: AbortSignal.timeout(2500),
+        signal: AbortSignal.timeout(8000),
       })
       if (!res.ok) throw new Error()
       const ct = res.headers.get('content-type') || ''
@@ -58,6 +60,7 @@ export default function Contact({ emailEnabled, inboxEnabled }) {
         }
       }
       if (info?.readAt) {
+        setReceipt(prev => (prev ? { ...prev, readAt: info.readAt } : prev))
         setStatusNote(`Opened by Abhilash on ${new Date(info.readAt).toLocaleString()}`)
       } else if (info?.receivedAt) {
         setStatusNote(`Delivered ${new Date(info.receivedAt).toLocaleString()} · Unread`)
@@ -65,9 +68,18 @@ export default function Contact({ emailEnabled, inboxEnabled }) {
         setStatusNote('Delivered to private inbox.')
       }
     } catch {
-      setStatusNote('Saved in private inbox (unread).')
+      if (!silent) setStatusNote('Saved in private inbox (unread).')
     }
   }
+
+  // Real-time read-status polling after sending (stops once opened)
+  useEffect(() => {
+    if (state !== 'sent' || !receipt?.token || receipt?.readAt) return
+    const timer = setInterval(() => {
+      checkStatus(true)
+    }, 10000)
+    return () => clearInterval(timer)
+  }, [state, receipt?.token, receipt?.readAt])
 
   async function submit(e) {
     e.preventDefault()
@@ -94,11 +106,11 @@ export default function Contact({ emailEnabled, inboxEnabled }) {
     try {
       const headers = { 'Content-Type': 'application/json' }
       if (token) headers.Authorization = `Bearer ${token}`
-      const res = await fetch('/api/contact', {
+      const res = await fetch(`${API_BASE}/api/contact`, {
         method: 'POST',
         headers,
         body: JSON.stringify(clean),
-        signal: AbortSignal.timeout(18000),
+        signal: AbortSignal.timeout(25000),
       })
       const payload = await res.json().catch(() => null)
       if (!res.ok || !payload?.success) throw new Error()
@@ -145,6 +157,13 @@ export default function Contact({ emailEnabled, inboxEnabled }) {
             </a>
             <a href={profile.github} target="_blank" rel="noopener noreferrer">
               <Github aria-hidden="true" /> GitHub <ArrowUpRight aria-hidden="true" />
+            </a>
+            <a
+              href="https://wa.me/916363486508?text=Hi%20Abhilash%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20connect."
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <MessageCircle aria-hidden="true" /> WhatsApp <ArrowUpRight aria-hidden="true" />
             </a>
           </div>
         </div>
@@ -200,7 +219,7 @@ export default function Contact({ emailEnabled, inboxEnabled }) {
                   <button type="button" className="text-btn" onClick={() => copy(receipt.token, 'Receipt copied')}>
                     Copy receipt
                   </button>
-                  <button type="button" className="text-btn" onClick={checkStatus}>
+                  <button type="button" className="text-btn" onClick={() => checkStatus(false)}>
                     Check read status
                   </button>
                 </div>

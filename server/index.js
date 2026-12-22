@@ -121,6 +121,7 @@ app.get('/api/portfolio', async (req, res) => {
     chat: Boolean(process.env.OPENAI_API_KEY),
   }), 'application/json; charset=utf-8')
 })
+
 app.use('/api/chat', chatRoutes)
 app.use('/api/contact', contactRoutes)
 app.use('/api', (_req, res) => res.status(404).json({ error: 'Unknown route' }))
@@ -194,6 +195,7 @@ if (process.env.NODE_ENV === 'production') {
 }
 
 const port = Number(process.env.PORT || 5000)
-export const server = app.listen(port, process.env.HOST || 'localhost', () => {
-  console.log('Portfolio listening at http://' + (process.env.HOST || 'localhost') + ':' + server.address().port + '/')
+const host = process.env.HOST || (process.env.NODE_ENV === 'production' ? '0.0.0.0' : 'localhost')
+export const server = app.listen(port, host, () => {
+  console.log(`Portfolio listening at http://${host}:${server.address().port}/`)
 })
